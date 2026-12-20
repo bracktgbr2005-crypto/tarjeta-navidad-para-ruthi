@@ -112,75 +112,107 @@
       pointer-events: none;
     }
 
-    /* PC: sobre compacto pegado abajo a la derecha sin tapar el rostro de Levi */
+    /* Botón-sobre tal cual */
     .envelope-anchor {
       position: fixed;
       right: clamp(24px, 5vw, 72px);
       bottom: clamp(22px, 4vh, 44px);
-      width: clamp(168px, 15vw, 210px);
+      width: clamp(168px, 15.5vw, 214px);
       z-index: 12;
     }
 
-    .envelope-card {
+    .envelope-btn {
+      position: relative;
       width: 100%;
-      background: linear-gradient(165deg, rgba(253, 248, 237, 0.96), rgba(241, 226, 198, 0.94));
-      backdrop-filter: blur(6px);
+      aspect-ratio: 16 / 11;
       border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 15px 13px 13px;
-      box-shadow: var(--shadow), 0 0 0 4px rgba(251, 244, 230, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-align: center;
+      border-radius: 14px;
+      background: linear-gradient(170deg, #fcf5e7, #ebd5ae);
+      box-shadow: var(--shadow), 0 0 24px rgba(255, 216, 122, 0.55);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+      animation: envelope-glow 2.1s ease-in-out infinite alternate;
+      transition: transform 0.22s ease;
     }
 
-    .envelope-card:hover {
-      transform: translateY(-2px);
+    .envelope-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .envelope-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Solapa triangular superior */
+    .envelope-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      background: linear-gradient(180deg, #f3e0bc, #e3c693);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(200, 157, 76, 0.55);
+      z-index: 1;
+    }
+
+    /* Dobleces inferiores del sobre */
+    .envelope-btn::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 58%;
+      background:
+        linear-gradient(28deg, rgba(214, 184, 130, 0.55) 50%, transparent 50.5%),
+        linear-gradient(-28deg, rgba(226, 199, 149, 0.65) 50%, transparent 50.5%);
+      z-index: 0;
     }
 
     .wax-seal {
-      width: 38px;
-      height: 38px;
+      position: relative;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #d4383e, var(--red) 72%);
-      border: 2px solid #f2d28b;
-      color: #f7df9c;
+      border: 2px solid #f4d68e;
+      color: #ffe59e;
       display: grid;
       place-items: center;
-      font-size: 16px;
-      box-shadow: 0 6px 14px rgba(110, 16, 20, 0.35);
-    }
-
-    .envelope-for {
-      font-family: "Cinzel", serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: var(--muted);
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(110, 16, 20, 0.42), 0 0 14px rgba(255, 214, 110, 0.7);
+      margin-bottom: 18px;
     }
 
     .envelope-name {
+      position: absolute;
+      z-index: 4;
+      bottom: 8px;
       font-family: "Great Vibes", cursive;
-      font-size: 31px;
-      line-height: 0.95;
+      font-size: clamp(27px, 3vw, 35px);
+      line-height: 1;
       color: var(--red);
+      text-shadow: 0 1px 0 rgba(255, 252, 244, 0.9);
     }
 
-    .open-btn {
-      margin-top: 2px;
-      width: 100%;
-      border: 1px solid rgba(242, 210, 139, 0.65);
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--pine), var(--pine-dark));
-      color: var(--cream);
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 12px;
-      cursor: pointer;
+    @keyframes envelope-glow {
+      0% {
+        box-shadow:
+          0 16px 38px rgba(17, 13, 10, 0.36),
+          0 0 12px rgba(255, 214, 115, 0.35),
+          0 0 0 2px rgba(242, 210, 139, 0.35);
+        filter: brightness(0.98);
+      }
+      100% {
+        box-shadow:
+          0 22px 52px rgba(17, 13, 10, 0.44),
+          0 0 34px rgba(255, 224, 138, 0.95),
+          0 0 0 5px rgba(255, 224, 138, 0.55);
+        filter: brightness(1.1);
+      }
     }
 
     /* Overlay fijo a pantalla completa al abrir el sobre */
@@ -395,7 +427,7 @@
       color: var(--ink);
     }
 
-    /* Celular y tablet: escena llena con cover bien encuadrado y sobre abajo */
+    /* Celular y tablet: encuadre que incluye a Zoro y sobre abajo */
     @media (max-width: 1024px) {
       .bg-ambient {
         display: none;
@@ -410,7 +442,7 @@
         max-height: none;
         border-radius: 0;
         object-fit: cover;
-        object-position: 62% 38%;
+        object-position: 34% 44%;
         box-shadow: none;
       }
 
@@ -419,7 +451,14 @@
         left: 50%;
         bottom: max(22px, env(safe-area-inset-bottom));
         transform: translateX(-50%);
-        width: min(76vw, 255px);
+        width: min(68vw, 230px);
+      }
+
+      .wax-seal {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+        margin-bottom: 16px;
       }
     }
 
@@ -459,12 +498,10 @@
 
   <main class="envelope-stage" id="envelope-stage">
     <div class="envelope-anchor">
-      <div class="envelope-card" id="open-envelope-card" role="button" tabindex="0" aria-label="Abrir sobre para Ruthi">
-        <div class="wax-seal" aria-hidden="true">★</div>
-        <span class="envelope-for">PARA:</span>
+      <button type="button" class="envelope-btn" id="open-envelope-btn" aria-label="Abrir sobre de Ruthi">
+        <span class="wax-seal" aria-hidden="true">★</span>
         <span class="envelope-name">Ruthi</span>
-        <button type="button" class="open-btn" id="open-envelope-btn">Abrir sobre ↑</button>
-      </div>
+      </button>
     </div>
   </main>
 
@@ -510,7 +547,6 @@
 
   <script>
     const envelopeStage = document.getElementById("envelope-stage");
-    const openEnvelopeCard = document.getElementById("open-envelope-card");
     const openEnvelopeBtn = document.getElementById("open-envelope-btn");
     const cardOverlay = document.getElementById("card-overlay");
     const closeEnvelopeBtn = document.getElementById("close-envelope-btn");
@@ -533,19 +569,7 @@
       window.scrollTo(0, 0);
     }
 
-    openEnvelopeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openCard();
-    });
-
-    openEnvelopeCard.addEventListener("click", openCard);
-    openEnvelopeCard.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openCard();
-      }
-    });
-
+    openEnvelopeBtn.addEventListener("click", openCard);
     closeEnvelopeBtn.addEventListener("click", closeCard);
 
     surpriseBtn.addEventListener("click", () => {
