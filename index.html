@@ -427,23 +427,20 @@
       color: var(--ink);
     }
 
-    /* Celular y tablet: encuadre que incluye a Zoro y sobre abajo */
+    /* Celular y tablet: todos los personajes visibles sobre fondo difuminado + sobre abajo */
     @media (max-width: 1024px) {
-      .bg-ambient {
-        display: none;
-      }
-
       .bg-photo-frame {
-        padding: 0;
+        padding: 12px;
       }
 
       .bg-photo-img {
-        max-width: none;
-        max-height: none;
-        border-radius: 0;
-        object-fit: cover;
-        object-position: 34% 44%;
-        box-shadow: none;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: 82dvh;
+        object-fit: contain;
+        border-radius: 16px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.48);
       }
 
       .envelope-anchor {
