@@ -12,7 +12,7 @@
       --bg-image-url: url("https://i.ibb.co/HfLCFB0h/a42f13bc-bbfc-45ce-badf-090718df79c9.png");
       --ruthi-photo-url: url("https://i.ibb.co/DHhrz0MC/imagen-2026-12-20-204343646.png");
       --cream: #fbf4e6;
-      --cream-card: rgba(252, 246, 234, 0.96);
+      --cream-card: rgba(252, 246, 234, 0.97);
       --gold: #c89d4c;
       --gold-soft: rgba(200, 157, 76, 0.45);
       --pine: #1f4d3b;
@@ -20,7 +20,7 @@
       --red: #a31f24;
       --ink: #2c241d;
       --muted: #6c5d4f;
-      --shadow: 0 22px 55px rgba(17, 13, 10, 0.35);
+      --shadow: 0 22px 55px rgba(17, 13, 10, 0.42);
     }
 
     * {
@@ -36,30 +36,44 @@
       overflow-x: hidden;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       color: var(--ink);
-      background: #1d1916;
+      background: #14100d;
     }
 
-    /* Fondo completo sin cortes en los rostros */
-    .bg-blur-fill {
+    /* Fondo ambiental: misma imagen difuminada en los laterales */
+    .bg-ambient {
       position: fixed;
-      inset: -18px;
+      inset: -32px;
       z-index: 0;
       background-image: var(--bg-image-url);
       background-size: cover;
       background-position: center;
-      filter: blur(18px) brightness(0.68);
+      background-repeat: no-repeat;
+      filter: blur(28px) saturate(1.15) brightness(0.62);
+      transform: scale(1.06);
       pointer-events: none;
     }
 
-    .bg-scene {
+    /* Contenedor de la ilustración completa en PC */
+    .bg-photo-frame {
       position: fixed;
       inset: 0;
       z-index: 1;
-      background-image: var(--bg-image-url);
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       pointer-events: none;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      height: 100%;
+      max-width: 1280px;
+      max-height: 94dvh;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
     }
 
     .bg-veil {
@@ -68,9 +82,9 @@
       z-index: 2;
       background: linear-gradient(
         180deg,
-        rgba(24, 19, 16, 0.25) 0%,
-        rgba(24, 19, 16, 0.12) 55%,
-        rgba(24, 19, 16, 0.36) 100%
+        rgba(14, 11, 9, 0.2) 0%,
+        rgba(14, 11, 9, 0.08) 50%,
+        rgba(14, 11, 9, 0.36) 100%
       );
       pointer-events: none;
     }
@@ -83,17 +97,13 @@
       pointer-events: none;
     }
 
-    /* Escena inicial: sobre cerrado sobre la taza */
+    /* Escena inicial */
     .envelope-stage {
       position: relative;
       z-index: 10;
       width: 100vw;
       min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .envelope-stage.is-hidden {
@@ -102,47 +112,46 @@
       pointer-events: none;
     }
 
+    /* PC: sobre compacto pegado abajo a la derecha sin tapar el rostro de Levi */
     .envelope-anchor {
       position: fixed;
-      left: 69%;
-      top: 82%;
-      transform: translate(-50%, -50%);
-      width: clamp(160px, 14.5vw, 210px);
+      right: clamp(24px, 5vw, 72px);
+      bottom: clamp(22px, 4vh, 44px);
+      width: clamp(168px, 15vw, 210px);
       z-index: 12;
     }
 
     .envelope-card {
       width: 100%;
-      background: linear-gradient(165deg, rgba(253, 248, 237, 0.94), rgba(241, 226, 198, 0.92));
-      backdrop-filter: blur(5px);
+      background: linear-gradient(165deg, rgba(253, 248, 237, 0.96), rgba(241, 226, 198, 0.94));
+      backdrop-filter: blur(6px);
       border: 1.5px solid var(--gold);
       border-radius: 18px;
-      padding: 16px 14px 14px;
-      box-shadow: var(--shadow), 0 0 0 4px rgba(251, 244, 230, 0.18);
+      padding: 15px 13px 13px;
+      box-shadow: var(--shadow), 0 0 0 4px rgba(251, 244, 230, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .envelope-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 26px 60px rgba(17, 13, 10, 0.45), 0 0 0 4px rgba(200, 157, 76, 0.28);
     }
 
     .wax-seal {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #d4383e, var(--red) 72%);
       border: 2px solid #f2d28b;
       color: #f7df9c;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 16px;
       box-shadow: 0 6px 14px rgba(110, 16, 20, 0.35);
     }
 
@@ -155,7 +164,7 @@
 
     .envelope-name {
       font-family: "Great Vibes", cursive;
-      font-size: 32px;
+      font-size: 31px;
       line-height: 0.95;
       color: var(--red);
     }
@@ -171,10 +180,6 @@
       font-size: 12px;
       font-weight: 600;
       padding: 8px 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
       cursor: pointer;
     }
 
@@ -188,7 +193,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px 40px;
-      background: rgba(16, 13, 11, 0.68);
+      background: rgba(16, 13, 11, 0.72);
       backdrop-filter: blur(6px);
     }
 
@@ -333,7 +338,7 @@
       padding: 8px 10px;
     }
 
-    /* Modal Sorpresa (restringido para 25/12 y solo botón X) */
+    /* Modal Sorpresa (solo botón X) */
     .surprise-modal {
       position: fixed;
       inset: 0;
@@ -390,38 +395,31 @@
       color: var(--ink);
     }
 
-    /* Tablet y móvil: sobre más abajo para no tapar rostros */
+    /* Celular y tablet: escena llena con cover bien encuadrado y sobre abajo */
     @media (max-width: 1024px) {
+      .bg-ambient {
+        display: none;
+      }
+
+      .bg-photo-frame {
+        padding: 0;
+      }
+
+      .bg-photo-img {
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: 62% 38%;
+        box-shadow: none;
+      }
+
       .envelope-anchor {
-        left: 70%;
-        top: 76%;
-        width: clamp(106px, 27vw, 146px);
-      }
-
-      .envelope-card {
-        padding: 10px 8px 9px;
-        gap: 5px;
-        border-radius: 14px;
-      }
-
-      .wax-seal {
-        width: 26px;
-        height: 26px;
-        font-size: 11px;
-      }
-
-      .envelope-for {
-        font-size: 8px;
-        letter-spacing: 0.14em;
-      }
-
-      .envelope-name {
-        font-size: 22px;
-      }
-
-      .open-btn {
-        font-size: 10px;
-        padding: 6px 8px;
+        right: auto;
+        left: 50%;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: min(76vw, 255px);
       }
     }
 
@@ -448,12 +446,17 @@
   </style>
 </head>
 <body>
-  <div class="bg-blur-fill" aria-hidden="true"></div>
-  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-photo-frame" aria-hidden="true">
+    <img
+      class="bg-photo-img"
+      src="https://i.ibb.co/HfLCFB0h/a42f13bc-bbfc-45ce-badf-090718df79c9.png"
+      alt=""
+    />
+  </div>
   <div class="bg-veil" aria-hidden="true"></div>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Escena del sobre sobre la taza -->
   <main class="envelope-stage" id="envelope-stage">
     <div class="envelope-anchor">
       <div class="envelope-card" id="open-envelope-card" role="button" tabindex="0" aria-label="Abrir sobre para Ruthi">
@@ -465,7 +468,6 @@
     </div>
   </main>
 
-  <!-- Overlay de la tarjeta abierta (visible al instante sin scroll previo) -->
   <section class="card-overlay" id="card-overlay" aria-modal="true" aria-label="Tarjeta de Navidad para Ruthi">
     <article class="christmas-card" id="christmas-card">
       <p class="card-eyebrow">Feliz Navidad</p>
@@ -498,7 +500,6 @@
     </article>
   </section>
 
-  <!-- Modal Sorpresa (solo botón X) -->
   <div class="surprise-modal" id="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
     <div class="surprise-panel">
       <button type="button" class="modal-close-x" id="close-modal-btn" aria-label="Cerrar">×</button>
@@ -566,7 +567,6 @@
       surpriseModal.classList.remove("is-open");
     });
 
-    // Nieve continua
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     let flakes = [];
